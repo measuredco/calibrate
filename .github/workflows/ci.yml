@@ -282,17 +282,11 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Build markdown
-        run: pnpm run markdown:build
-
-      - name: Build core
-        run: pnpm run core:build
-
-      - name: Build storybook
-        run: pnpm run storybook:build
+      - name: Prepare documentation build inputs
+        run: pnpm run documentation:prepare
 
       - name: Typecheck documentation
         run: pnpm run documentation:typecheck
 
       - name: Build documentation
-        run: pnpm run documentation:build
+        run: pnpm --filter @measured/calibrate-documentation run build:eleventy
