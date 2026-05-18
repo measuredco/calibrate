@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Calibrate’s effect tokens apply elevation, emphasis, and decorative treatment.",
+    "Calibrate’s effect tokens apply elevation, emphasis, and decorative treatment. Reach for them in custom CSS instead of hand-tuned values.",
   title: "Effect",
 } as const;
 

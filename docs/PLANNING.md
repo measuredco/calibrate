@@ -13,7 +13,6 @@ Live at `calibrate.msrd.dev` (Cloudflare Pages), consuming the published package
 #### Closing tasks
 
 - **Token preview review** — audit every token rendered without a preview; add one or consciously accept it as value-only.
-- **Foundations strapline review** - make sure foundation straplines are consistent and helpful across the set.
 - **Pre-launch hygiene** — web manifest, sitemap, favicons/meta, robots, lighthouse checks, and similar.
 - **Final code review.**
 

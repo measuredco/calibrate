@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Calibrate’s semantic color system automatically adapts to theme and surface context. Always use the tokens, never raw color values.",
+    "Calibrate’s color tokens adapt to theme and surface context automatically. Use them in custom CSS, never raw color values.",
   title: "Color",
 } as const;
 
