@@ -2,7 +2,7 @@ import { act, createRef, type Ref } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 
-import { Checkbox, Input, Switch, Textarea } from "../index";
+import { Checkbox, Input, Range, Switch, Textarea } from "../index";
 
 function mount(node: React.ReactNode): {
   container: HTMLElement;
@@ -144,6 +144,28 @@ describe("form-control event-handler routing", () => {
 
     expect(textarea.value).toBe("second  ");
     expect(reactProps(textarea).value).toBe("second  ");
+    unmount();
+  });
+
+  it("updates Range output when the controlled value changes", () => {
+    const onChange = (): void => undefined;
+    const { container, rerender, unmount } = mount(
+      <Range id="volume" label="Volume" onChange={onChange} value={25} />,
+    );
+    let input = container.querySelector("input.range") as HTMLInputElement;
+    let output = container.querySelector(".output") as HTMLOutputElement;
+
+    expect(input.value).toBe("25");
+    expect(output.textContent).toBe("25");
+
+    rerender(
+      <Range id="volume" label="Volume" onChange={onChange} value={75} />,
+    );
+    input = container.querySelector("input.range") as HTMLInputElement;
+    output = container.querySelector(".output") as HTMLOutputElement;
+
+    expect(input.value).toBe("75");
+    expect(output.textContent).toBe("75");
     unmount();
   });
 

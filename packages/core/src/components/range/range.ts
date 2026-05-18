@@ -83,7 +83,8 @@ export function buildClbrRange({
           kind: "element",
           tag: "output",
           attrs: { class: "output", for: normalizedId },
-          children: [],
+          children:
+            value != null ? [{ kind: "text", value: String(value) }] : [],
         },
       ],
     },
@@ -150,6 +151,8 @@ export function defineClbrRange(): void {
   if (customElements.get(CLBR_RANGE_TAG_NAME)) return;
 
   class ClbrRangeElement extends HTMLElement {
+    #inputWithValueSync: HTMLInputElement | undefined;
+
     #onInput = (event: Event) => {
       const target = event.target;
 
@@ -161,12 +164,14 @@ export function defineClbrRange(): void {
 
     connectedCallback(): void {
       this.removeEventListener("input", this.#onInput);
+      this.#installValueSync();
       this.#syncOutput();
       this.addEventListener("input", this.#onInput);
     }
 
     disconnectedCallback(): void {
       this.removeEventListener("input", this.#onInput);
+      this.#removeValueSync();
     }
 
     #syncOutput(): void {
@@ -175,7 +180,57 @@ export function defineClbrRange(): void {
 
       if (!input || !output) return;
 
-      output.textContent = input.value;
+      this.#setOutputText(output, input.value);
+    }
+
+    #setOutputText(output: HTMLOutputElement, value: string): void {
+      const child = output.firstChild;
+
+      if (
+        child?.nodeType === Node.TEXT_NODE &&
+        output.childNodes.length === 1
+      ) {
+        if (child.nodeValue !== value) child.nodeValue = value;
+        return;
+      }
+
+      if (output.textContent !== value) output.textContent = value;
+    }
+
+    #installValueSync(): void {
+      const input = this.querySelector<HTMLInputElement>(".range");
+      if (!input || input === this.#inputWithValueSync) return;
+
+      this.#removeValueSync();
+
+      const descriptor = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      );
+      if (!descriptor?.get || !descriptor.set) return;
+
+      const getValue = descriptor.get;
+      const setValue = descriptor.set;
+      const syncOutput = () => this.#syncOutput();
+      Object.defineProperty(input, "value", {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get(): string {
+          return getValue.call(this) as string;
+        },
+        set(value: string): void {
+          setValue.call(this, value);
+          syncOutput();
+        },
+      });
+
+      this.#inputWithValueSync = input;
+    }
+
+    #removeValueSync(): void {
+      if (!this.#inputWithValueSync) return;
+      delete (this.#inputWithValueSync as { value?: string }).value;
+      this.#inputWithValueSync = undefined;
     }
   }
 
