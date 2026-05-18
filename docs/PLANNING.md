@@ -8,74 +8,39 @@ What we're working on now.
 
 ### Documentation website (`apps/documentation`)
 
-Docs site is live at `calibrate.msrd.dev` (Cloudflare Pages), consuming the published packages and bundling Storybook at `/storybook/*`. Remaining v1 work is content: foundations and skills.
+Live at `calibrate.msrd.dev` (Cloudflare Pages), consuming the published packages and bundling Storybook at `/storybook/*`. Chrome, navigation, and all foundations pages are built; the principles below are now realised in code. Remaining work is to close out the v1 tasks below.
 
-#### Outstanding for v1
+#### Closing tasks
 
-- Foundations pages for every token category, generated from the system
-- Skills section — compositional model (folds in current `skills/README` orientation) + index of published `@measured/calibrate-skills` content; covers the "first composition" arc
+- **Colour-scheme toggle** (`auto` | `light` | `dark`) via the Menu component — requires adding `menuitemradio` support to Menu first. `auto` follows the OS; explicit choices override and persist across sessions (cookie), applied by an inline head script before first paint to avoid a flash.
+- **Skills pages** — render the `compose-first` and `custom-with-tokens` skill markdown as individual pages between Getting started and Storybook. Extract a shared markdown-page template (Getting started adopts it too).
+- **Token preview review** — audit every token rendered without a preview; add one or consciously accept it as value-only.
+- **Pre-launch hygiene** — web manifest, sitemap, favicons/meta, robots, lighthouse checks, and similar.
+- **Final code review.**
 
-#### Principles
+#### Principles (realised in code)
 
-- **Dogfood the stack.** Render the chrome with `@measured/calibrate-core`, prose with `@measured/calibrate-markdown`, islands via `defineClbr*` web components. The site is a working demo of the system it documents.
-- **All msrd, neutral by default.** The docs site is rendered entirely in the `msrd` brand. Docs chrome and prose use neutral tones (and other low-saturation primitives) so brand colour stays reserved for embedded examples that genuinely need to express it. `wrfr` is not surfaced in the docs site — it remains available via the Storybook brand switcher only, for now.
-- **Color scheme follows the user.** Don't pin light/dark. The site respects `prefers-color-scheme`, so a reader sees the brand the way they'd actually use it — and gets a free demonstration of how msrd handles both modes without us building a toggle.
-- **Generate from the system.** Reference pages (tokens, skills, package versions) read from source-of-truth packages so they stay correct by construction. Enhanced showcases (easing curves, swatches across themes, type scale at viewport) are hand-authored where a list can't teach what they teach.
-- **Versioning is deferred, not designed-in.** Until first release, the docs site is a single rolling tier at `/`. URL versioning, version selector, and per-release archives are all post-first-release work. See _Versioning architecture_ below.
-- **Dogfood until it doesn't fit, then choose.** Build the docs from existing Calibrate primitives wherever they reach. When they don't, the gap is a fork: if the need is **tightly coupled to docs use cases** (token swatch grid, easing-curve visualiser, type-scale ruler, version selector chrome) build it locally inside `apps/documentation`. If the need is **generally useful** (code block with copy, sticky TOC, doc-flavoured callouts) promote it to `@measured/calibrate-core` as a first-class component. Bias slightly toward "local first, promote later" — easier to harvest a proven local component than to retract a premature first-class one.
-
-#### Versioning architecture (deferred)
-
-URL versioning is deferred until we have an actual released version to distinguish from `main`. Until then, the docs site serves a single rolling tier from `/` (built from `main`). Storybook follows the same model — single rolling artifact at `/storybook/`, bundled into the docs deploy, not version-archived.
-
-**When versioning lands** (post first release), three tiers, npm-idiomatic naming:
-
-- **Latest** — most recent released version. Canonical for shared links and SEO. Lives at `/`.
-- **Next** — built from `main`. May include unreleased changes. Lives at `/next/*`.
-- **Pinned** — older releases. Lives at `/v0.3/*`, `/v0.2/*`, etc.
-
-At that cutover, current `/` content shifts from "main rolling" to "most recent release", and main moves to `/next/*`. Some shared links to `/foo` will shift in meaning (rolling-main → release-pinned-latest). We accept that — pre-release URLs aren't a stable contract.
-
-**Build pipeline at release time:** each release builds the docs **once** and publishes the static output to an immutable archive (R2 bucket, dedicated CF Pages project, or equivalent). The archive is never rebuilt — its lifetime contract is fixed. The main docs site's `_redirects` maps `/v0.x/*` to that archive origin via rewrite proxy. Branch / PR builds use Cloudflare Pages branch previews (ephemeral) — same as today.
-
-**Held over from the deferred work:**
-
-- Version selector slot in the chrome — not yet placed; add when Latest exists alongside Next
-- Sitemap, canonical, og tag interpolation per active version
-- Search per-version under `/search`
-- i18n lang prefix decision outside version (deferred)
+- **Dogfood the stack** — chrome via `@measured/calibrate-core`, prose via `@measured/calibrate-markdown`, islands via `defineClbr*`.
+- **All msrd, neutral by default** — msrd-brand site; chrome/prose use neutral tones so brand colour stays for examples. `wrfr` lives only in Storybook's switcher.
+- **Generate from the system** — token/skill/version pages read from source-of-truth packages; bespoke showcases are hand-authored only where a list can't teach.
+- **Versioning deferred** — single rolling tier at `/` until first release; see _Versioning_ under Later.
+- **Local first, promote later** — docs-specific needs built in `apps/documentation`; broadly-useful ones promoted to `@measured/calibrate-core`.
 
 #### IA
 
 - Home
 - Getting started
-- Foundations
-  - Color
-  - Typography
-  - Spacing
-  - Layout
-  - Motion
-  - Radius
-  - Breakpoints
-  - Effects
-- Skills
-- Components (v1 links out to Storybook)
-
-#### Showcases earning their bundle in v1
-
-- Color tokens across themes/surfaces (swatches grid)
-- Easing curves (visual + drag-to-preview)
-- Type scale (live samples at viewport widths)
-- Spacing scale (visual ruler)
+- Skills (`compose-first`, `custom-with-tokens`)
+- Foundations (Color, Typography, Spacing, Layout, Motion, Radius, Breakpoint, Effect)
+- Components (links out to Storybook)
 
 #### Out of scope for v1
 
-- Brand switcher (docs site is msrd-only; `wrfr` lives in Storybook's switcher only for now)
-- Iframed Storybook components inline (link-out is fine; revisit if reading flow suffers)
-- Search (URL shape reserved — see _Other shapes worth reserving_)
-- Multi-version rendering (deferred — see _Versioning architecture_)
-- Changelog page (GitHub releases / changeset PRs already cover this)
-- Color-scheme toggle (architecture handles this — site follows `prefers-color-scheme`)
+- Brand switcher (msrd-only; `wrfr` in Storybook's switcher)
+- Inline iframed Storybook components (link-out is fine)
+- Search (URL shape reserved)
+- Multi-version rendering (deferred — see _Versioning_ under Later)
+- Changelog page (GitHub releases / changeset PRs cover it)
 
 ## Next
 
@@ -115,6 +80,10 @@ Scope a `calibrate` bootstrap CLI for fast project scaffolding with sensible def
 - `Structure/Breadcrumb` (JS responsive)
 - `Structure/Code` (copy to clipboard)
 - `Structure/Tabs` (JS required, a11y)
+
+### Versioning
+
+Post first release, serve the latest release at `/`, `main` at `/next/*`, and pinned older releases at `/v0.x/*`. Each release publishes an immutable static archive proxied from the main site via `_redirects`; until then the docs (and bundled Storybook) stay a single rolling tier built from `main`.
 
 ### Vue framework adapter
 
