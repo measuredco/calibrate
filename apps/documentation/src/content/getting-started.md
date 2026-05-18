@@ -268,7 +268,7 @@ Copy or symlink the shipped skill folders into your agent’s repo skills direct
 Example:
 
 ```sh
-cp -r node_modules/@measured/calibrate-skills/* .agents/skills/
+cp -r node_modules/@measured/calibrate-skills/src/* .agents/skills/
 ```
 
 The skills package is an experimental approach for carrying Calibrate’s composition, token, and voice rules into agent-assisted implementation work.
