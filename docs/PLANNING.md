@@ -12,7 +12,6 @@ Live at `calibrate.msrd.dev` (Cloudflare Pages), consuming the published package
 
 #### Closing tasks
 
-- **Token preview review** — audit every token rendered without a preview; add one or consciously accept it as value-only.
 - **Pre-launch hygiene** — web manifest, sitemap, favicons/meta, robots, lighthouse checks, and similar.
 - **Final code review.**
 
@@ -61,10 +60,6 @@ Scope a `calibrate` bootstrap CLI for fast project scaffolding with sensible def
 - No size prop: Card, Details, Fieldset, Prose
 - Button & Link with size lg are the same as size md if 1. appearance text and label visible or 2. appearance outline or solid, and label hidden.
 
-#### Features
-
-- Menu support for `menuitemcheckbox` and `menuitemradio`
-
 #### Factory
 
 - `Control/Listbox` (JS required, selection semantics)
@@ -79,13 +74,9 @@ Scope a `calibrate` bootstrap CLI for fast project scaffolding with sensible def
 - `Structure/Code` (copy to clipboard)
 - `Structure/Tabs` (JS required, a11y)
 
-### Versioning
+### Version documentation
 
 Post first release, serve the latest release at `/`, `main` at `/next/*`, and pinned older releases at `/v0.x/*`. Each release publishes an immutable static archive proxied from the main site via `_redirects`; until then the docs (and bundled Storybook) stay a single rolling tier built from `main`.
-
-### Vue framework adapter
-
-Validate that the `packages/adapter` SPEC walker and emitter generalises by authoring a second emitter alongside `src/react`. A small archetype floor (Button, Banner, Page, Menu — pass-through + slotted + CE + events).
 
 ### Style Dictionary DTCG 2025.10 gaps
 
@@ -96,6 +87,10 @@ Validate that the `packages/adapter` SPEC walker and emitter generalises by auth
 - Revisit resolver bridge scope once Style Dictionary lands native DTCG resolver support:
   - reduce/remove custom resolver->SD source adaptation where SD can natively consume resolver semantics
   - consider extracting `resolveAllContextPermutations` into a single module-level call shared by `prepare-sd-contexts.mjs` and `prepare-json-output.mjs` — eliminates duplicate resolution and stage drift risk. May be obsolete if SD's native consumption removes the per-stage iteration entirely.
+
+### Vue framework adapter
+
+Validate that the `packages/adapter` SPEC walker and emitter generalises by authoring a second emitter alongside `src/react`. A small archetype floor (Button, Banner, Page, Menu — pass-through + slotted + CE + events).
 
 ### iOS / Android token emit targets
 
