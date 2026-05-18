@@ -81,7 +81,8 @@ const previewFor = (group: string, cssVariable: string): string => {
 // stroke, like the layout divider). The values pass through custom props
 // set inline so the CSS ::after — which can't take inline styles — can read
 // them. Shadow applies to the standard box; opacity dims a 72×72 box.
-// Filter: TODO.
+// Filter is consciously value-only — a single static box can't convey a
+// filter meaningfully, so the meta stands alone (a deliberate accept).
 const rowsFor = (group: string, entries: EffectEntry[]): FoundationsRow[] => {
   if (group === "stroke") {
     const inset = entries.find((e) => e.name.endsWith(".inset"));

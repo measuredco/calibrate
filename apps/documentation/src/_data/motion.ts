@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Calibrate’s motion tokens — durations and easing curves for transitions and animation.",
+    "Durations and easing curves for transitions and animation. Use these tokens so motion stays consistent across the system.",
   title: "Motion",
 } as const;
 

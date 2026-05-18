@@ -475,6 +475,17 @@
       "$description": "Focus ring outset. Total outward extent of the ring beyond the element edge. Use in size calculations that need to account for the ring (e.g. corner radius on focus states).",
       "$value": "8px"
     },
+    "layout.focus-ring.width": {
+      "layer": "semantic",
+      "$type": "dimension",
+      "$description": "Focus ring stroke width. Use as the line thickness of the focus indicator.",
+      "$value": "2px"
+    },
+    "layout.focus-ring.offset.inset": {
+      "layer": "semantic",
+      "$description": "Inset focus ring offset. Use when the ring sits inside the element bounds (e.g. when an outset ring would clip).",
+      "$value": "-4px"
+    },
     "layout.focus-ring.offset.default": {
       "layer": "semantic",
       "$description": "Default focus ring offset between the focused element and its ring.",
@@ -484,17 +495,6 @@
       "layer": "semantic",
       "$description": "Larger focus ring offset. Use on elements where the default offset would feel cramped.",
       "$value": "4px"
-    },
-    "layout.focus-ring.offset.inset": {
-      "layer": "semantic",
-      "$description": "Inset focus ring offset. Use when the ring sits inside the element bounds (e.g. when an outset ring would clip).",
-      "$value": "-4px"
-    },
-    "layout.focus-ring.width": {
-      "layer": "semantic",
-      "$type": "dimension",
-      "$description": "Focus ring stroke width. Use as the line thickness of the focus indicator.",
-      "$value": "2px"
     },
     "layout.grid.columns": {
       "layer": "semantic",

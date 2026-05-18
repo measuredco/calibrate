@@ -58,6 +58,8 @@ const isLayoutToken = (name: string): boolean =>
 
 type PreviewKind =
   | "border-width"
+  | "focus-ring-offset"
+  | "focus-ring-outset"
   | "icon-size"
   | "inline-size"
   | "stacked-width"
@@ -67,11 +69,16 @@ type PreviewKind =
 // (one combined preview for its size + thickness pair). "inline-size" covers
 // any horizontal length shown as a bar of that width (gutters, grid gaps).
 // "value-text" shows the raw value for unitless tokens with no spatial
-// representation (grid columns, icon viewBox ratios). The remainder
-// (focus-ring offsets) read better as value + description for now.
+// representation (grid columns, icon viewBox ratios). Focus-ring width reuses
+// the border-width bar; the offsets put a real focus ring on the preview box
+// itself, the token driving `outline-offset` (inset's negative offset renders
+// the ring inside); the outset is shown as a square sized by the token.
 const previewKind = (name: string): PreviewKind | undefined => {
   if (/^layout\.icon\.size\./.test(name)) return "icon-size";
   if (/^layout\.border\.width\./.test(name)) return "border-width";
+  if (/^layout\.focus-ring\.width$/.test(name)) return "border-width";
+  if (/^layout\.focus-ring\.offset\./.test(name)) return "focus-ring-offset";
+  if (/^layout\.focus-ring\.outset$/.test(name)) return "focus-ring-outset";
   if (/^layout\.container\.max-width\./.test(name)) return "stacked-width";
   if (/^layout\.grid\.item\.min-width$/.test(name)) return "stacked-width";
   if (/^layout\.container\.gutter\./.test(name)) return "inline-size";
@@ -130,6 +137,16 @@ const renderPreview = (token: LayoutTokenRow): string => {
   if (kind === "inline-size") {
     return `<div class="preview">
       <span class="inline-bar" style="inline-size: ${value}"></span>
+    </div>`;
+  }
+
+  if (kind === "focus-ring-offset") {
+    return `<div class="preview" style="--docs-focus-ring-offset: ${value}"></div>`;
+  }
+
+  if (kind === "focus-ring-outset") {
+    return `<div class="preview">
+      <span class="focus-ring-outset-box" style="block-size: ${value}"></span>
     </div>`;
   }
 

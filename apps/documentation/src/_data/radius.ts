@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Calibrate’s corner radii. Fixed steps for UI surfaces; ratios scale the rounding to an element’s size.",
+    "Fixed radius steps for UI surfaces; ratios scale rounding to an element’s size. Use these tokens, not literal radius values.",
   title: "Radius",
 } as const;
 

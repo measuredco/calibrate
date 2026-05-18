@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Calibrate’s breakpoints mark the viewport widths where layouts adapt. Design from the smallest up.",
+    "Calibrate’s breakpoints mark the viewport widths where layouts adapt. Reference these tokens in custom media and container queries; design from the smallest up.",
   title: "Breakpoint",
 } as const;
 

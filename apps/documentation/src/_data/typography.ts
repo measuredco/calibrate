@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Calibrate’s typographic components are the preferred entry point. Fall back to semantic tokens when composing custom typography.",
+    "Calibrate’s typography tokens drive type size, weight, and rhythm. Compose with the typographic components first; reach for these tokens only when authoring custom type.",
   title: "Typography",
 } as const;
 

@@ -13,6 +13,7 @@ You’ve worked through the compose-first decision flow and one of two things is
 
 - The system genuinely doesn’t cover the case (e.g. a Stepper — see the worked example below).
 - The case wants a visual treatment outside any existing component’s prop surface.
+- A self-contained block needs breakpoint-driven layout that no prop exposes — `Stack` / `Inline` hold one arrangement (`Inline` only wraps) and `Grid` / `GridItem` responsiveness is page-level, so component-local layout switching is a genuine gap.
 
 If you haven’t checked compose-first first, do that. Many “I need custom markup/CSS” intuitions evaporate once you find the right component.
 
