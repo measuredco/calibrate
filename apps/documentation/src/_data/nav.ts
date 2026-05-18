@@ -1,8 +1,8 @@
 /**
  * Navigation field data, available as `data.nav.*`.
  *
- * A sidebar entry is either a flat link (`NavItem`) or a collapsible group
- * (`NavGroup`, rendered as a details disclosure).
+ * A sidebar entry is either a flat link (`NavItem`) or a group
+ * (`NavGroup`, rendered as a muted label above its links).
  */
 
 export interface NavItem {
@@ -31,7 +31,14 @@ const sidebar: NavEntry[] = [
       { href: "/spacing/", label: "Spacing" },
       { href: "/typography/", label: "Typography" },
     ],
-    label: "Foundation",
+    label: "Foundations",
+  },
+  {
+    items: [
+      { href: "/compose-first/", label: "Compose first" },
+      { href: "/custom-with-tokens/", label: "Custom with tokens" },
+    ],
+    label: "Skills",
   },
 ];
 

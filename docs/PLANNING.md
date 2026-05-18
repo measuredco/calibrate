@@ -13,7 +13,6 @@ Live at `calibrate.msrd.dev` (Cloudflare Pages), consuming the published package
 #### Closing tasks
 
 - **Colour-scheme toggle** (`auto` | `light` | `dark`) via the Menu component — requires adding `menuitemradio` support to Menu first. `auto` follows the OS; explicit choices override and persist across sessions (cookie), applied by an inline head script before first paint to avoid a flash.
-- **Skills pages** — render the `compose-first` and `custom-with-tokens` skill markdown as individual pages between Getting started and Storybook. Extract a shared markdown-page template (Getting started adopts it too).
 - **Token preview review** — audit every token rendered without a preview; add one or consciously accept it as value-only.
 - **Pre-launch hygiene** — web manifest, sitemap, favicons/meta, robots, lighthouse checks, and similar.
 - **Final code review.**
