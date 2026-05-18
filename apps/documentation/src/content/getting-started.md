@@ -168,7 +168,7 @@ Build with Calibrate components before authoring custom markup or CSS. Component
 
 If a product need falls outside the component surface, keep the custom layer narrow: reuse Calibrate components for the pieces that fit, scope project CSS under `.clbr`, and use `var(--clbr-*)` tokens for design values.
 
-Agents working in your repo can load the matching guardrails from `@measured/calibrate-skills/src/compose-first` and `@measured/calibrate-skills/src/custom-with-tokens`.
+Agents working in your repo can load the matching guardrails from `@measured/calibrate-skills/compose-first` and `@measured/calibrate-skills/custom-with-tokens`.
 
 ## Configure linting
 
