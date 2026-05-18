@@ -25,6 +25,7 @@
     "react:generate": "pnpm --filter @measured/calibrate-adapter run generate:react",
     "react:test": "pnpm --filter @measured/calibrate-react run test",
     "react:typecheck": "pnpm --filter @measured/calibrate-react run typecheck",
+    "react:verify": "pnpm --filter @measured/calibrate-react run verify",
     "storybook": "pnpm --filter @measured/calibrate-storybook run storybook",
     "storybook:build": "pnpm run markdown:build && pnpm --filter @measured/calibrate-storybook run storybook:build",
     "storybook:test": "pnpm --filter @measured/calibrate-storybook run storybook:test",
