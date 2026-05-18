@@ -34,8 +34,7 @@ export interface PageData {
   title?: string;
 }
 
-// Shared social-share image (Cloudinary, absolute — crawlers fetch it
-// off-origin). Single canonical card for every page.
+// One social-share card for every page; OG/Twitter require an absolute URL.
 const OG_IMAGE =
   "https://res.cloudinary.com/measuredco/image/upload/v1779118402/calibrate/facet-965825281_gatqoa_OG_jphc4q.png";
 
