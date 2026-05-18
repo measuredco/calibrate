@@ -132,6 +132,7 @@ export default class Spacing {
     return {
       layout: "base.11ty.ts",
       permalink: "/spacing/",
+      description: spacingData.strapline,
       title: spacingData.title,
     };
   }

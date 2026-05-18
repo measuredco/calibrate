@@ -67,6 +67,7 @@ export default class Radius {
     return {
       layout: "base.11ty.ts",
       permalink: "/radius/",
+      description: radiusData.strapline,
       title: radiusData.title,
     };
   }

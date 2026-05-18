@@ -168,6 +168,7 @@ export default class Motion {
     return {
       layout: "base.11ty.ts",
       permalink: "/motion/",
+      description: motionData.strapline,
       title: motionData.title,
     };
   }

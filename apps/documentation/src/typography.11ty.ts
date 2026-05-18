@@ -207,6 +207,7 @@ export default class Typography {
     return {
       layout: "base.11ty.ts",
       permalink: "/typography/",
+      description: typographyData.strapline,
       title: typographyData.title,
     };
   }

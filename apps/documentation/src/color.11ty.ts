@@ -114,6 +114,7 @@ export default class Color {
     return {
       layout: "base.11ty.ts",
       permalink: "/color/",
+      description: colorData.strapline,
       title: colorData.title,
     };
   }
