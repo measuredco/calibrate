@@ -22,6 +22,7 @@ export default function (eleventyConfig) {
     "../storybook/storybook-static": "storybook",
     "src/images": "images",
     "src/styles": "assets/styles",
+    "src/_headers": "_headers",
   });
 
   return {

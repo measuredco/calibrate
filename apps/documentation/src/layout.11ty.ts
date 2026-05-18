@@ -211,6 +211,7 @@ export default class Layout {
     return {
       layout: "base.11ty.ts",
       permalink: "/layout/",
+      description: layoutPageData.strapline,
       title: layoutPageData.title,
     };
   }

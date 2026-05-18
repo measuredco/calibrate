@@ -60,6 +60,7 @@ export default class Breakpoint {
     return {
       layout: "base.11ty.ts",
       permalink: "/breakpoint/",
+      description: breakpointData.strapline,
       title: breakpointData.title,
     };
   }

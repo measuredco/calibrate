@@ -28,6 +28,7 @@ interface PageData {
 export default class GettingStarted {
   data() {
     return {
+      description: gettingStartedData.strapline,
       layout: "base.11ty.ts",
       permalink: "/getting-started/",
       title: gettingStartedData.title,

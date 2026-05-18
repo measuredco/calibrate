@@ -23,6 +23,8 @@ import type { SiteData } from "../_data/site";
 export interface PageData {
   centerMain?: boolean;
   content?: string;
+  /** Per-page meta description; falls back to the site description. */
+  description?: string;
   footer: FooterData;
   nav: NavData;
   /** Eleventy-supplied current page data. */
@@ -31,6 +33,10 @@ export interface PageData {
   site: SiteData;
   title?: string;
 }
+
+// One social-share card for every page; OG/Twitter require an absolute URL.
+const OG_IMAGE =
+  "https://res.cloudinary.com/measuredco/image/upload/v1779118402/calibrate/facet-965825281_gatqoa_OG_jphc4q.png";
 
 const renderNavLink = (item: NavItem, currentUrl?: string): string =>
   renderClbrLink({
@@ -143,7 +149,7 @@ const buildFooter = (footer: FooterData, site: SiteData): string =>
           justify: "between",
           children: [
             `<a
-              href="#"
+              href="https://measured.co"
               style="margin-block-end: var(--clbr-spacing-vertical-400)"
             >${renderClbrLogo({
               label: site.organization,
@@ -204,6 +210,14 @@ const renderBasePage = (data: PageData): string => {
   });
 
   const title = data.title ? `${data.title} | ${site.title}` : site.title;
+  const description = data.description ?? site.description;
+  const canonical = `${site.url}${data.page?.url ?? "/"}`;
+  const attr = (value: string): string =>
+    value
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
 
   return `<!doctype html>
 <html lang="en">
@@ -211,11 +225,25 @@ const renderBasePage = (data: PageData): string => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>${title}</title>
-<meta name="description" content="${site.description}">
+<meta name="theme-color" content="#f9fafb">
+<title>${attr(title)}</title>
+<meta name="description" content="${attr(description)}">
+<link rel="canonical" href="${attr(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${attr(site.title)}">
+<meta property="og:title" content="${attr(title)}">
+<meta property="og:description" content="${attr(description)}">
+<meta property="og:url" content="${attr(canonical)}">
+<meta property="og:image" content="${attr(OG_IMAGE)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${attr(title)}">
+<meta name="twitter:description" content="${attr(description)}">
+<meta name="twitter:image" content="${attr(OG_IMAGE)}">
 <link href="/assets/favicons/apple-touch-icon.png" rel="apple-touch-icon">
 <link href="/assets/favicons/favicon.ico" rel="icon" sizes="32x32">
 <link href="/assets/favicons/favicon.svg" rel="icon" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/InterVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/calibrate-core.css">
 <link rel="stylesheet" href="/assets/styles/docs.css">

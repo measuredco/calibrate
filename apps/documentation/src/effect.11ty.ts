@@ -121,6 +121,7 @@ export default class Effect {
     return {
       layout: "base.11ty.ts",
       permalink: "/effect/",
+      description: effectData.strapline,
       title: effectData.title,
     };
   }

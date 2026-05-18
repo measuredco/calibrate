@@ -29,6 +29,20 @@ const readSkill = (slug: string): string =>
 const stripFrontmatter = (markdown: string): string =>
   markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
 
+const frontmatter = (markdown: string): string => {
+  const block = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(markdown);
+  return block ? block[1] : "";
+};
+
+/** `description:` from the skill's YAML frontmatter — page meta description. */
+export const skillDescription = (slug: string): string => {
+  const match = /^description:\s*(.+?)\s*$/m.exec(frontmatter(readSkill(slug)));
+  if (!match) {
+    throw new Error(`Skill "${slug}" has no frontmatter description.`);
+  }
+  return match[1];
+};
+
 /** First `# ` heading of the skill body — used as the page title. */
 export const skillTitle = (slug: string): string => {
   const heading = /^#\s+(.+?)\s*$/m.exec(stripFrontmatter(readSkill(slug)));
