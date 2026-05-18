@@ -4,9 +4,6 @@ interface ManifestData {
   site: SiteData;
 }
 
-// theme_color is the brand primary (splash / OS chrome); background_color
-// is the page canvas (matches the <meta name="theme-color"> in base). Both
-// are static — a manifest can't reference CSS tokens.
 export default class Manifest {
   data() {
     return {
@@ -26,9 +23,6 @@ export default class Manifest {
         display: "standalone",
         background_color: "#f9fafb",
         theme_color: "#0158ad",
-        // Pattern per @measured/calibrate-assets README: each maskable PNG
-        // listed twice (any + maskable). apple-touch / favicon are <link>
-        // tags, not manifest icons.
         icons: [
           {
             purpose: "any",
