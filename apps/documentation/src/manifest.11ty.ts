@@ -26,28 +26,33 @@ export default class Manifest {
         display: "standalone",
         background_color: "#f9fafb",
         theme_color: "#0158ad",
+        // Pattern per @measured/calibrate-assets README: each maskable PNG
+        // listed twice (any + maskable). apple-touch / favicon are <link>
+        // tags, not manifest icons.
         icons: [
           {
-            src: "/assets/favicons/favicon.svg",
-            type: "image/svg+xml",
-            sizes: "any",
-          },
-          {
+            purpose: "any",
+            sizes: "192x192",
             src: "/assets/favicons/maskable-icon-192.png",
             type: "image/png",
-            sizes: "192x192",
-            purpose: "maskable",
           },
           {
+            purpose: "maskable",
+            sizes: "192x192",
+            src: "/assets/favicons/maskable-icon-192.png",
+            type: "image/png",
+          },
+          {
+            purpose: "any",
+            sizes: "512x512",
             src: "/assets/favicons/maskable-icon-512.png",
             type: "image/png",
-            sizes: "512x512",
-            purpose: "maskable",
           },
           {
-            src: "/assets/favicons/apple-touch-icon.png",
+            purpose: "maskable",
+            sizes: "512x512",
+            src: "/assets/favicons/maskable-icon-512.png",
             type: "image/png",
-            sizes: "180x180",
           },
         ],
       },
