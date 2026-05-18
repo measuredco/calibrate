@@ -4,7 +4,7 @@
 export default {
   strapline:
     "Calibrate’s effect tokens apply elevation, emphasis, and decorative treatment.",
-  title: "Effects",
+  title: "Effect",
 } as const;
 
 export type EffectData = typeof import("./effect").default;
