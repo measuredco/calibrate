@@ -10,8 +10,8 @@ interface SitemapData {
 }
 
 // Real, indexable HTML pages only — skip the generated text artifacts and
-// the 404 (Storybook carries its own internal navigation, so it's not
-// enumerated here even though it's crawlable).
+// the 404. Storybook is crawlable but absent here: it's a client-rendered
+// SPA with no static, enumerable routes for this build to list.
 const isPageUrl = (url: string | undefined): url is string =>
   Boolean(url) &&
   !url!.endsWith(".txt") &&
