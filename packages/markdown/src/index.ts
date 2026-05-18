@@ -24,6 +24,8 @@ export const sanitizeSchema: Schema = deepmerge(defaultSchema, {
       ["style", /^background-color./],
     ],
   },
+  // `remark-gfm` already prefixes footnote IDs with `user-content-`; applying
+  // the sanitize default again breaks the generated href/id pairs.
   clobberPrefix: "",
 }) as Schema;
 
