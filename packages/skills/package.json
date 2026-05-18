@@ -8,6 +8,10 @@
     "directory": "packages/skills"
   },
   "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./*": "./src/*"
+  },
   "files": [
     "src",
     "README.md"
