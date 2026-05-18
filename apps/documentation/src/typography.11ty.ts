@@ -79,6 +79,9 @@ interface PreviewConfig {
   property?: string;
 }
 
+// Groups absent from this map render value-only. type-step (a unitless
+// ratio) and prose (a composite the components own) are a deliberate
+// accept — neither earns a single-sample preview.
 const previewByGroup: Record<string, PreviewConfig | undefined> = {
   "font-family": { property: "font-family" },
   "font-weight": { property: "font-weight" },
