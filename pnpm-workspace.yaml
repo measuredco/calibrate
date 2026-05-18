@@ -2,6 +2,11 @@ packages:
   - "apps/*"
   - "packages/*"
 
+# Don't install a release until it's had a community soak. 3 days, in
+# minutes (pnpm's unit). Mirrored by the Dependabot `cooldown` in
+# .github/dependabot.yml so proposals and installs share one policy.
+minimumReleaseAge: 4320
+
 catalog:
   "@types/node": ^25.6.0
   "@types/react": ^19.2.14
