@@ -18,6 +18,7 @@ export type LinkProps = Omit<ClbrLinkProps, "icon"> & {
 export function Link(props: LinkProps): ReturnType<typeof reactify> {
   const {
     appearance,
+    current,
     download,
     href,
     id,
@@ -35,6 +36,7 @@ export function Link(props: LinkProps): ReturnType<typeof reactify> {
   const hasIcon = icon != null && icon !== false;
   const node = buildClbrLink({
     appearance,
+    current,
     download,
     href,
     id,
