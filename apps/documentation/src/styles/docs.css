@@ -225,6 +225,42 @@ html {
       background-color: var(--clbr-color-foreground-default);
       border-radius: var(--clbr-radius-2xs);
     }
+
+    .preview[style*="--docs-focus-ring-offset"] {
+      --docs-focus-ring-offset: 0;
+
+      border: var(--clbr-layout-border-width-default) solid
+        var(--clbr-color-border-subtle);
+      border-radius: calc(
+        (
+            var(--clbr-spacing-vertical-700) +
+              (var(--docs-focus-ring-offset) * 2) +
+              (var(--clbr-layout-focus-ring-width) * 2)
+          ) *
+          var(--clbr-radius-ratio-default)
+      );
+      outline: var(--clbr-layout-focus-ring-width) solid
+        var(--clbr-color-foreground-default);
+      outline-offset: var(--docs-focus-ring-offset);
+      padding: calc(
+          var(--clbr-spacing-vertical-500) -
+            var(--clbr-layout-border-width-default)
+        )
+        calc(
+          var(--clbr-spacing-horizontal-500) -
+            var(--clbr-layout-border-width-default)
+        );
+
+      &[style*="--docs-focus-ring-offset: var(--clbr-layout-focus-ring-offset-inset)"] {
+        border-radius: var(--clbr-radius-sm);
+      }
+    }
+
+    .focus-ring-outset-box {
+      aspect-ratio: 1 / 1;
+      background-color: var(--clbr-color-foreground-default);
+      border-radius: var(--clbr-radius-2xs);
+    }
   }
 
   .docs-breakpoint {
