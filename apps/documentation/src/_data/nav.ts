@@ -24,14 +24,14 @@ const sidebar: NavEntry[] = [
     items: [
       { href: "/breakpoint/", label: "Breakpoint" },
       { href: "/color/", label: "Color" },
-      { href: "/effects/", label: "Effects" },
+      { href: "/effect/", label: "Effect" },
       { href: "/layout/", label: "Layout" },
       { href: "/motion/", label: "Motion" },
       { href: "/radius/", label: "Radius" },
       { href: "/spacing/", label: "Spacing" },
       { href: "/typography/", label: "Typography" },
     ],
-    label: "Foundations",
+    label: "Foundation",
   },
 ];
 

@@ -25,16 +25,23 @@ export interface PageData {
   content?: string;
   footer: FooterData;
   nav: NavData;
+  /** Eleventy-supplied current page data. */
+  page?: { url?: string };
   prose?: boolean;
   site: SiteData;
   title?: string;
 }
 
-const renderNavLink = ({ href, label }: NavItem): string =>
-  renderClbrLink({ href, label, tone: "neutral" });
+const renderNavLink = (item: NavItem, currentUrl?: string): string =>
+  renderClbrLink({
+    current: item.href === currentUrl ? "page" : undefined,
+    href: item.href,
+    label: item.label,
+    tone: "neutral",
+  });
 
 // A group is introduced by a muted, non-link label above its links.
-const renderSidebarItems = (entries: NavEntry[]): string =>
+const renderSidebarItems = (entries: NavEntry[], currentUrl?: string): string =>
   entries
     .map((entry) =>
       "items" in entry
@@ -45,13 +52,17 @@ const renderSidebarItems = (entries: NavEntry[]): string =>
               size: "sm",
               tone: "muted",
             }),
-            ...entry.items.map(renderNavLink),
+            ...entry.items.map((item) => renderNavLink(item, currentUrl)),
           ].join("")
-        : renderNavLink(entry),
+        : renderNavLink(entry, currentUrl),
     )
     .join("");
 
-const buildSidebar = (nav: NavData, site: SiteData): string =>
+const buildSidebar = (
+  nav: NavData,
+  site: SiteData,
+  currentUrl?: string,
+): string =>
   renderClbrSidebar({
     aboveNotebook: "persistent",
     buttonSize: "sm",
@@ -61,7 +72,7 @@ const buildSidebar = (nav: NavData, site: SiteData): string =>
       paddingInline: "md",
       children: renderClbrStack({
         gap: "xs",
-        children: renderSidebarItems(nav.sidebar),
+        children: renderSidebarItems(nav.sidebar, currentUrl),
       }),
     }),
     header: renderClbrBox({
@@ -74,12 +85,16 @@ const buildSidebar = (nav: NavData, site: SiteData): string =>
     id: "docs-sidebar",
   });
 
-const buildHeader = (nav: NavData, site: SiteData): string => {
+const buildHeader = (
+  nav: NavData,
+  site: SiteData,
+  currentUrl?: string,
+): string => {
   const logo = `<a
     href="/"
     style="display: block; margin-block: var(--clbr-spacing-vertical-250)"
   >${renderClbrHeading({ text: site.title, size: "md" })}</a>`;
-  const sidebar = buildSidebar(nav, site);
+  const sidebar = buildSidebar(nav, site, currentUrl);
 
   return renderClbrBox({
     background: "panel",
@@ -176,7 +191,7 @@ const renderBasePage = (data: PageData): string => {
     centerMain: data.centerMain,
     children: mainContent,
     footer: buildFooter(footer, site),
-    header: buildHeader(nav, site),
+    header: buildHeader(nav, site, data.page?.url),
     headerBorder: "always",
     headerSize: "sm",
     stickyHeader: "always",

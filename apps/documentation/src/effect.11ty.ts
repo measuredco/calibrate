@@ -119,7 +119,7 @@ export default class Effect {
   data() {
     return {
       layout: "base.11ty.ts",
-      permalink: "/effects/",
+      permalink: "/effect/",
       title: effectData.title,
     };
   }

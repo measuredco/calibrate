@@ -42,6 +42,7 @@ export default meta;
 export const Default = {
   args: {
     appearance: "text",
+    current: undefined,
     download: undefined,
     href: "#",
     id: "",

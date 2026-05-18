@@ -199,6 +199,7 @@ export {
   buildClbrLink,
   CLBR_LINK_SPEC,
   type ClbrLinkAppearance,
+  type ClbrLinkCurrent,
   type ClbrLinkLabelVisibility,
   type ClbrLinkPlacement,
   type ClbrLinkProps,

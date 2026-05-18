@@ -25,6 +25,16 @@
       color: var(--clbr-color-interactive-active);
     }
 
+    &[aria-current]::after {
+      aspect-ratio: 1 / 1;
+      background-color: var(--clbr-color-brand-primary);
+      block-size: 0.25em;
+      border-radius: 50%;
+      content: "";
+      margin-block-start: 0.5em;
+      margin-inline: -0.333em;
+    }
+
     &[data-underline] {
       text-decoration-color: var(
         --clbr-color-interactive-prose-hover-decoration
