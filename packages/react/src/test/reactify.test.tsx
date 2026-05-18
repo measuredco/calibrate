@@ -2,10 +2,11 @@ import { act, createRef, type Ref } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 
-import { Checkbox, Input, Switch, Textarea } from "../index";
+import { Checkbox, Input, Range, Switch, Textarea } from "../index";
 
 function mount(node: React.ReactNode): {
   container: HTMLElement;
+  rerender: (next: React.ReactNode) => void;
   unmount: () => void;
 } {
   const container = document.createElement("div");
@@ -16,6 +17,11 @@ function mount(node: React.ReactNode): {
   });
   return {
     container,
+    rerender: (next) => {
+      act(() => {
+        root.render(next);
+      });
+    },
     unmount: () => {
       act(() => {
         root.unmount();
@@ -103,6 +109,63 @@ describe("form-control event-handler routing", () => {
     ) as HTMLTextAreaElement;
     expect(reactProps(textarea).onChange).toBe(onChange);
     expect(reactProps(wrapper).onChange).toBeUndefined();
+    unmount();
+  });
+
+  it("passes Textarea value as a controlled prop and updates it", () => {
+    const onChange = (): void => undefined;
+    const { container, rerender, unmount } = mount(
+      <Textarea
+        id="msg"
+        label="Message"
+        onChange={onChange}
+        value={"  first\n"}
+      />,
+    );
+    let textarea = container.querySelector(
+      "textarea.textarea",
+    ) as HTMLTextAreaElement;
+
+    expect(textarea.value).toBe("  first\n");
+    expect(reactProps(textarea).value).toBe("  first\n");
+    expect(reactProps(textarea).defaultValue).toBeUndefined();
+
+    rerender(
+      <Textarea
+        id="msg"
+        label="Message"
+        onChange={onChange}
+        value="second  "
+      />,
+    );
+    textarea = container.querySelector(
+      "textarea.textarea",
+    ) as HTMLTextAreaElement;
+
+    expect(textarea.value).toBe("second  ");
+    expect(reactProps(textarea).value).toBe("second  ");
+    unmount();
+  });
+
+  it("updates Range output when the controlled value changes", () => {
+    const onChange = (): void => undefined;
+    const { container, rerender, unmount } = mount(
+      <Range id="volume" label="Volume" onChange={onChange} value={25} />,
+    );
+    let input = container.querySelector("input.range") as HTMLInputElement;
+    let output = container.querySelector(".output") as HTMLOutputElement;
+
+    expect(input.value).toBe("25");
+    expect(output.textContent).toBe("25");
+
+    rerender(
+      <Range id="volume" label="Volume" onChange={onChange} value={75} />,
+    );
+    input = container.querySelector("input.range") as HTMLInputElement;
+    output = container.querySelector(".output") as HTMLOutputElement;
+
+    expect(input.value).toBe("75");
+    expect(output.textContent).toBe("75");
     unmount();
   });
 

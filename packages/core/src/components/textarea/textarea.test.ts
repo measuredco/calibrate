@@ -188,7 +188,7 @@ describe("renderClbrTextarea", () => {
     expect(textarea.hasAttribute("readonly")).toBe(false);
   });
 
-  it("trims optional strings and omits blank values", () => {
+  it("trims optional strings while preserving field values", () => {
     const root = mountTextarea(
       renderClbrTextarea({
         autocomplete: "  on  ",
@@ -205,7 +205,7 @@ describe("renderClbrTextarea", () => {
     expect(textarea.getAttribute("id")).toBe("message");
     expect(textarea.getAttribute("autocomplete")).toBe("on");
     expect(textarea.getAttribute("name")).toBe("note");
-    expect(textarea.textContent).toBe("hello world");
+    expect(textarea.textContent).toBe("  hello world  ");
     expect(description.getAttribute("id")).toBe("message-description");
   });
 

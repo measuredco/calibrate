@@ -73,10 +73,10 @@ export function buildClbrInput({
     autocomplete === false ? false : autocomplete?.trim();
   const normalizedName = name?.trim();
   const normalizedPattern = pattern?.trim();
-  // Preserve `""` distinctly from `undefined` — explicit empty value vs
-  // value not provided. Adapters with controlled-input semantics rely on
-  // this to keep the field controlled when the consumer clears it.
-  const normalizedValue = value === undefined ? undefined : value.trim();
+  // Preserve the field value exactly as provided. Leading/trailing spaces can
+  // be meaningful user input, and adapters use `""` to keep cleared fields
+  // controlled.
+  const normalizedValue = value;
 
   if (!normalizedId) {
     throw new Error("id must be a non-empty string.");

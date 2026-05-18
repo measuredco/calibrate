@@ -8,7 +8,8 @@
     "core:test": "pnpm --filter @measured/calibrate-core run test",
     "core:typecheck": "pnpm --filter @measured/calibrate-core run typecheck",
     "documentation": "pnpm --filter @measured/calibrate-documentation run dev",
-    "documentation:build": "pnpm --filter @measured/calibrate-documentation run build",
+    "documentation:build": "pnpm run documentation:prepare && pnpm --filter @measured/calibrate-documentation run build:eleventy",
+    "documentation:prepare": "pnpm run core:build && pnpm run storybook:build",
     "documentation:typecheck": "pnpm --filter @measured/calibrate-documentation run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -39,7 +40,7 @@
   },
   "packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be",
   "engines": {
-    "node": "24.14.0"
+    "node": ">=24.14.0 <25"
   },
   "browserslist": [
     "baseline widely available"

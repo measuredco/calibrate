@@ -151,12 +151,12 @@ export function defineClbrBanner(): void {
 
       if (!this.dispatchEvent(beforeDismissEvent)) return;
 
-      this.remove();
       this.dispatchEvent(
         new CustomEvent(CLBR_BANNER_EVENT_DISMISS, {
           bubbles: true,
         }),
       );
+      this.remove();
     };
 
     connectedCallback(): void {

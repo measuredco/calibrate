@@ -10,6 +10,18 @@ describe("processMarkdown", () => {
     expect(out).toContain("language-js");
   });
 
+  it("preserves GFM footnote href/id pairs after sanitization", () => {
+    const out = processMarkdown(
+      "Text with footnote.[^1]\n\n[^1]: Footnote body",
+    );
+
+    expect(out).toContain('href="#user-content-fn-1"');
+    expect(out).toContain('id="user-content-fn-1"');
+    expect(out).toContain('href="#user-content-fnref-1"');
+    expect(out).toContain('id="user-content-fnref-1"');
+    expect(out).not.toContain("user-content-user-content-");
+  });
+
   it("renders inline color references as color chips", () => {
     const out = processMarkdown("`#ff0000`");
 

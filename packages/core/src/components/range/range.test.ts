@@ -81,6 +81,7 @@ describe("renderClbrRange", () => {
     expect(input.getAttribute("step")).toBe("2");
     expect(input.getAttribute("value")).toBe("4");
     expect(input.getAttribute("name")).toBe("volume");
+    expect(root.querySelector(".output")?.textContent).toBe("4");
   });
 
   it("hydrates the output from the current input value", () => {
@@ -115,6 +116,25 @@ describe("renderClbrRange", () => {
     fireEvent.input(input);
 
     expect(output.textContent).toBe("75");
+  });
+
+  it("updates the output when the input value changes programmatically", () => {
+    const root = mountRange(
+      renderClbrRange({
+        id: "volume",
+        label: "Volume",
+        value: 30,
+      }),
+    );
+
+    defineClbrRange();
+
+    const input = getByLabelText(root, "Volume") as HTMLInputElement;
+    const output = root.querySelector(".output") as HTMLOutputElement;
+
+    input.value = "45";
+
+    expect(output.textContent).toBe("45");
   });
 
   it("throws on invalid id", () => {
