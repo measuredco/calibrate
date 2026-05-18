@@ -6,39 +6,6 @@ This roadmap is intentionally fluid: items can move freely between `NOW`, `NEXT`
 
 What we're working on now.
 
-### Documentation website (`apps/documentation`)
-
-Live at `calibrate.msrd.dev` (Cloudflare Pages), consuming the published packages and bundling Storybook at `/storybook/*`. Chrome, navigation, and all foundations pages are built; the principles below are now realised in code. Remaining work is to close out the v1 tasks below.
-
-#### Closing tasks
-
-- **Pre-launch hygiene** — web manifest, sitemap, favicons/meta, robots, lighthouse checks, and similar.
-- **Final code review.**
-
-#### Principles (realised in code)
-
-- **Dogfood the stack** — chrome via `@measured/calibrate-core`, prose via `@measured/calibrate-markdown`, islands via `defineClbr*`.
-- **All msrd, neutral by default** — msrd-brand site; chrome/prose use neutral tones so brand colour stays for examples. `wrfr` lives only in Storybook's switcher.
-- **Generate from the system** — token/skill/version pages read from source-of-truth packages; bespoke showcases are hand-authored only where a list can't teach.
-- **Versioning deferred** — single rolling tier at `/` until first release; see _Versioning_ under Later.
-- **Local first, promote later** — docs-specific needs built in `apps/documentation`; broadly-useful ones promoted to `@measured/calibrate-core`.
-
-#### IA
-
-- Home
-- Getting started
-- Skills (`compose-first`, `custom-with-tokens`)
-- Foundations (Color, Typography, Spacing, Layout, Motion, Radius, Breakpoint, Effect)
-- Components (links out to Storybook)
-
-#### Out of scope for v1
-
-- Brand switcher (msrd-only; `wrfr` in Storybook's switcher)
-- Inline iframed Storybook components (link-out is fine)
-- Search (URL shape reserved)
-- Multi-version rendering (deferred — see _Versioning_ under Later)
-- Changelog page (GitHub releases / changeset PRs cover it)
-
 ## Next
 
 What we could be working on next.
@@ -47,18 +14,7 @@ What we could be working on next.
 
 Everything we could attempt given sufficient time and resources.
 
-### CLI bootstrap tool (`@measured/calibrate`)
-
-Scope a `calibrate` bootstrap CLI for fast project scaffolding with sensible defaults for tokens, components, and optional assets. Allow brand selection and support tree-shaking.
-
 ### Component evolution
-
-#### Size gaps
-
-- Missing lg: Alert, Badge, Checkbox, Input, Menu, Nav, Radios, Range, Textarea, Sidebar
-- Missing sm: Blockquote
-- No size prop: Card, Details, Fieldset, Prose
-- Button & Link with size lg are the same as size md if 1. appearance text and label visible or 2. appearance outline or solid, and label hidden.
 
 #### Factory
 
@@ -73,6 +29,17 @@ Scope a `calibrate` bootstrap CLI for fast project scaffolding with sensible def
 - `Structure/Breadcrumb` (JS responsive)
 - `Structure/Code` (copy to clipboard)
 - `Structure/Tabs` (JS required, a11y)
+
+#### Size gaps
+
+- Missing lg: Alert, Badge, Checkbox, Input, Menu, Nav, Radios, Range, Textarea, Sidebar
+- Missing sm: Blockquote
+- No size prop: Card, Details, Fieldset, Prose
+- Button & Link with size lg are the same as size md if 1. appearance text and label visible or 2. appearance outline or solid, and label hidden.
+
+### CLI bootstrap tool (`@measured/calibrate`)
+
+Scope a `calibrate` bootstrap CLI for fast project scaffolding with sensible defaults for tokens, components, and optional assets. Allow brand selection and support tree-shaking.
 
 ### Version documentation
 
