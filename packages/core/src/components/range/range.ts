@@ -197,6 +197,10 @@ export function defineClbrRange(): void {
       if (output.textContent !== value) output.textContent = value;
     }
 
+    // Programmatic `input.value = x` (controlled frameworks, scripts) does
+    // not fire an `input` event, so the output wouldn't track it. Override
+    // the instance's `value` accessor to sync the output on set, restoring
+    // the prototype behaviour on disconnect.
     #installValueSync(): void {
       const input = this.querySelector<HTMLInputElement>(".range");
       if (!input || input === this.#inputWithValueSync) return;
