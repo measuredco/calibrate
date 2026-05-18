@@ -159,10 +159,11 @@ describe("defineClbrAlert", () => {
     const alert = root.querySelector(CLBR_ALERT_TAG_NAME) as HTMLElement;
 
     const received: string[] = [];
-    alert.addEventListener(CLBR_ALERT_EVENT_BEFORE_DISMISS, () => {
+    root.addEventListener(CLBR_ALERT_EVENT_BEFORE_DISMISS, () => {
       received.push(CLBR_ALERT_EVENT_BEFORE_DISMISS);
     });
-    alert.addEventListener(CLBR_ALERT_EVENT_DISMISS, () => {
+    root.addEventListener(CLBR_ALERT_EVENT_DISMISS, () => {
+      expect(root.querySelector(CLBR_ALERT_TAG_NAME)).toBe(alert);
       received.push(CLBR_ALERT_EVENT_DISMISS);
     });
 
@@ -172,6 +173,7 @@ describe("defineClbrAlert", () => {
       CLBR_ALERT_EVENT_BEFORE_DISMISS,
       CLBR_ALERT_EVENT_DISMISS,
     ]);
+    expect(root.querySelector(CLBR_ALERT_TAG_NAME)).toBeNull();
   });
 
   it("does not remove the alert when before-dismiss is prevented", async () => {

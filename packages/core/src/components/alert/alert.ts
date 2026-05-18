@@ -187,12 +187,12 @@ export function defineClbrAlert(): void {
 
       if (!this.dispatchEvent(beforeDismissEvent)) return;
 
-      this.remove();
       this.dispatchEvent(
         new CustomEvent(CLBR_ALERT_EVENT_DISMISS, {
           bubbles: true,
         }),
       );
+      this.remove();
     };
 
     connectedCallback(): void {

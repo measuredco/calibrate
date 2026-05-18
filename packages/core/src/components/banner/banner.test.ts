@@ -192,10 +192,11 @@ describe("defineClbrBanner", () => {
     const banner = root.querySelector(CLBR_BANNER_TAG_NAME) as HTMLElement;
 
     const received: string[] = [];
-    banner.addEventListener(CLBR_BANNER_EVENT_BEFORE_DISMISS, () => {
+    root.addEventListener(CLBR_BANNER_EVENT_BEFORE_DISMISS, () => {
       received.push(CLBR_BANNER_EVENT_BEFORE_DISMISS);
     });
-    banner.addEventListener(CLBR_BANNER_EVENT_DISMISS, () => {
+    root.addEventListener(CLBR_BANNER_EVENT_DISMISS, () => {
+      expect(root.querySelector(CLBR_BANNER_TAG_NAME)).toBe(banner);
       received.push(CLBR_BANNER_EVENT_DISMISS);
     });
 
@@ -205,6 +206,7 @@ describe("defineClbrBanner", () => {
       CLBR_BANNER_EVENT_BEFORE_DISMISS,
       CLBR_BANNER_EVENT_DISMISS,
     ]);
+    expect(root.querySelector(CLBR_BANNER_TAG_NAME)).toBeNull();
   });
 
   it("does not remove the banner when before-dismiss is prevented", async () => {
