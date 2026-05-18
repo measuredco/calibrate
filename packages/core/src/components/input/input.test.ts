@@ -162,7 +162,7 @@ describe("renderClbrInput", () => {
     expect(input.hasAttribute("readonly")).toBe(false);
   });
 
-  it("trims optional strings and omits blank values", () => {
+  it("trims optional strings while preserving field values", () => {
     const root = mountInput(
       renderClbrInput({
         autocomplete: "  email  ",
@@ -179,7 +179,7 @@ describe("renderClbrInput", () => {
     expect(input.getAttribute("id")).toBe("email");
     expect(input.getAttribute("autocomplete")).toBe("email");
     expect(input.getAttribute("name")).toBe("accountEmail");
-    expect(input.getAttribute("value")).toBe("foo@example.com");
+    expect(input.getAttribute("value")).toBe("  foo@example.com  ");
     expect(description.getAttribute("id")).toBe("email-description");
   });
 

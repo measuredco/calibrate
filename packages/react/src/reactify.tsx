@@ -86,21 +86,23 @@ type SplitExtras = {
   primaryRestExtras: Record<string, unknown>;
 };
 
-// `ref` stays on the wrapper; event handlers route to every primary
-// control; `autoFocus` lands on the first primary only.
+// `ref` stays on the wrapper; control extras route to every primary control;
+// `autoFocus` lands on the first primary only.
 function splitExtras(extras: Record<string, unknown>): SplitExtras {
   const rootExtras: Record<string, unknown> = {};
-  const events: Record<string, unknown> = {};
+  const controlExtras: Record<string, unknown> = {};
   let autoFocus: unknown;
   for (const [key, value] of Object.entries(extras)) {
     if (value === undefined) continue;
     if (key === "ref") rootExtras[key] = value;
     else if (key === "autoFocus") autoFocus = value;
-    else events[key] = value;
+    else controlExtras[key] = value;
   }
   const primaryFirstExtras =
-    autoFocus !== undefined ? { autoFocus, ...events } : { ...events };
-  return { rootExtras, primaryFirstExtras, primaryRestExtras: events };
+    autoFocus !== undefined
+      ? { autoFocus, ...controlExtras }
+      : { ...controlExtras };
+  return { rootExtras, primaryFirstExtras, primaryRestExtras: controlExtras };
 }
 
 type RenderCtx = {
@@ -130,14 +132,15 @@ function buildElementProps(
     ...toReactProps(node.attrs),
     ...extras,
   };
-  // React's `<textarea>` takes its initial content via `defaultValue` /
-  // `value`, not children. Core emits the content as a single text child,
-  // so lift that into the prop instead of passing children.
+  // React's `<textarea>` takes content via `defaultValue` / `value`, not
+  // children. Core emits SSR content as a text child; preserve controlled
+  // `value` when the wrapper supplied one, otherwise use the child as the
+  // uncontrolled initial value.
   if (node.tag === "textarea" && node.children.length > 0) {
     const content = node.children
       .map((child) => (child.kind === "text" ? child.value : ""))
       .join("");
-    if (content.length > 0) props.defaultValue = content;
+    if (!("value" in props) && content.length > 0) props.defaultValue = content;
     return { props, children: null };
   }
   const hasUnmatchedRaw = node.children.some(
@@ -238,8 +241,8 @@ export function reactify(
 }
 
 /**
- * Picks the subset of caller props the adapter forwards to the root
- * element: `ref`, `autoFocus`, and any `on*` event handler.
+ * Picks the subset of caller props the adapter forwards through reactify:
+ * `ref`, `autoFocus`, controlled `value`, and any `on*` event handler.
  */
 export function pickNativeExtras(
   source: Record<string, unknown>,
@@ -247,7 +250,12 @@ export function pickNativeExtras(
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(source)) {
     if (value === undefined) continue;
-    if (key === "ref" || key === "autoFocus" || key.startsWith("on")) {
+    if (
+      key === "ref" ||
+      key === "autoFocus" ||
+      key === "value" ||
+      key.startsWith("on")
+    ) {
       out[key] = value;
     }
   }

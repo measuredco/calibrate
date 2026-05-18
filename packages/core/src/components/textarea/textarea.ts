@@ -66,7 +66,7 @@ export function buildClbrTextarea({
   const normalizedAutocomplete =
     autocomplete === false ? false : autocomplete?.trim();
   const normalizedName = name?.trim();
-  const normalizedValue = value?.trim();
+  const normalizedValue = value;
 
   if (!normalizedId) {
     throw new Error("id must be a non-empty string.");
