@@ -1,5 +1,14 @@
 # @measured/calibrate-react
 
+## 0.4.0
+
+### Patch Changes
+
+- 6ea51e2: Preserve a controlled `value` on form controls and route control extras (events, `value`) to every primary control in the adapter, so `textarea` and other controlled inputs aren't reset to their SSR child content.
+- Updated dependencies [6ea51e2]
+- Updated dependencies [0d9c9ce]
+  - @measured/calibrate-core@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

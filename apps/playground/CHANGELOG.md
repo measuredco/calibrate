@@ -1,5 +1,16 @@
 # @measured/calibrate-playground-react
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies [6ea51e2]
+- Updated dependencies [0d9c9ce]
+- Updated dependencies [6ea51e2]
+  - @measured/calibrate-core@0.4.0
+  - @measured/calibrate-react@0.4.0
+  - @measured/calibrate-assets@0.4.0
+
 ## 0.3.0
 
 ### Patch Changes

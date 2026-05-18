@@ -1,5 +1,17 @@
 # @measured/calibrate-core
 
+## 0.4.0
+
+### Minor Changes
+
+- 0d9c9ce: Add an optional `current` prop to `link` (enum: `"page"`). When set, the
+  link emits the matching `aria-current` value, marking it as the current
+  item in its set for assistive technology.
+
+### Patch Changes
+
+- 6ea51e2: Fix dismiss events firing after the element is removed (`alert`, `banner`), `range` output not syncing when the value changes programmatically, and controlled form values not being preserved (`input`, `textarea`, `range`).
+
 ## 0.3.0
 
 ### Minor Changes
