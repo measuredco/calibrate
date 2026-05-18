@@ -3,6 +3,7 @@ import { normalizeOptionalHtmlId } from "../../helpers/string";
 import type { ClbrComponentSpec } from "../../spec";
 
 export type ClbrLinkAppearance = "outline" | "solid" | "text";
+export type ClbrLinkCurrent = "page";
 export type ClbrLinkLabelVisibility =
   | "visible"
   | "hidden"
@@ -19,6 +20,8 @@ export interface ClbrLinkProps {
    * @default "text"
    */
   appearance?: ClbrLinkAppearance;
+  /** Emits `aria-current` with this value. */
+  current?: ClbrLinkCurrent;
   /** Optional `download` attribute (`true` or suggested filename). */
   download?: boolean | string;
   /** Link destination. */
@@ -76,6 +79,7 @@ function normalizeDownload(
 export function buildClbrLink(props: ClbrLinkProps): ClbrNode {
   const {
     appearance = "text",
+    current,
     download,
     href,
     id,
@@ -126,6 +130,7 @@ export function buildClbrLink(props: ClbrLinkProps): ClbrNode {
     kind: "element",
     tag: "a",
     attrs: {
+      "aria-current": current,
       class: "clbr-link",
       "data-appearance": appearance === "text" ? undefined : appearance,
       "data-label-visibility":
@@ -171,6 +176,11 @@ export const CLBR_LINK_SPEC: ClbrComponentSpec = {
       description:
         "Visual appearance. `text` is a standard link; `outline` and `solid` give button-styled treatments. ",
       type: { kind: "enum", values: ["outline", "solid", "text"] },
+    },
+    current: {
+      description:
+        "Marks the link as the current item in its set; emits `aria-current` with this value.",
+      type: { kind: "enum", values: ["page"] },
     },
     download: {
       description:
@@ -252,6 +262,12 @@ export const CLBR_LINK_SPEC: ClbrComponentSpec = {
         attribute: "href",
         condition: { kind: "always" },
         value: { kind: "prop", prop: "href" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "aria-current",
+        condition: { kind: "when-provided", prop: "current" },
+        value: { kind: "prop", prop: "current" },
       },
       {
         target: { on: "host" },

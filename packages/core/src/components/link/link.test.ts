@@ -182,6 +182,20 @@ describe("renderClbrLink", () => {
       renderClbrLink({ href: "/docs", id: "not valid", label: "Docs" }),
     ).toThrow();
   });
+
+  it("emits aria-current when current is set", () => {
+    mount(renderClbrLink({ current: "page", href: "/docs", label: "Docs" }));
+    const link = getByRole(document.body, "link", { name: "Docs" });
+
+    expect(link.getAttribute("aria-current")).toBe("page");
+  });
+
+  it("omits aria-current when current is not set", () => {
+    mount(renderClbrLink({ href: "/docs", label: "Docs" }));
+    const link = getByRole(document.body, "link", { name: "Docs" });
+
+    expect(link.hasAttribute("aria-current")).toBe(false);
+  });
 });
 
 describeSpecConsistency<ClbrLinkProps>({
