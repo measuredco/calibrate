@@ -1,5 +1,16 @@
 # @measured/calibrate-skills
 
+## 0.4.0
+
+### Minor Changes
+
+- 505cde5: Add an `exports` subpath map (`./*` → `./src/*`) so skills resolve at clean paths — `@measured/calibrate-skills/<skill>/SKILL.md` and `.../<skill>/examples/...` — instead of leaking the internal `src/` directory. References that used the `@measured/calibrate-skills/src/...` form should drop the `src/` segment.
+
+### Patch Changes
+
+- 505cde5: Editorial polish to `compose-first` and `custom-with-tokens` so they read well as published docs prose: component names are consistently inline code (not bold), prose uses curly quotes/apostrophes (code samples unchanged), the JSX-notation note is a paragraph rather than a blockquote, and the component-catalog reference links as "Storybook" rather than a bare URL. No guidance changes.
+- 2c56312: Clarify a layout nuance in the skills: `Stack` / `Inline` hold a single fixed arrangement (`Inline` only wraps) and `Grid` / `GridItem` responsiveness is page-level, so a self-contained block needing its own breakpoint-driven layout switch is a genuine custom-with-tokens gap — not a reason to force the layout primitives.
+
 ## 0.3.0
 
 ### Patch Changes
