@@ -117,7 +117,7 @@
       font: inherit;
     }
 
-    :where(canvas, img, picture, svg, video) {
+    :where(canvas, img, picture, video) {
       block-size: auto;
       display: block;
       max-inline-size: 100%;
@@ -141,6 +141,11 @@
 
     :where(sup, sub) {
       line-height: 0;
+    }
+
+    :where(svg) {
+      display: block;
+      max-inline-size: 100%;
     }
 
     :where(table) {
