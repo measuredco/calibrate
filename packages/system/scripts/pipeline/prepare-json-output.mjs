@@ -165,7 +165,7 @@ function stripInternalExtensions(node) {
       const filtered = {};
 
       for (const [extKey, extValue] of Object.entries(value)) {
-        if (extKey.startsWith("dev.msrd.calibrate")) continue;
+        if (extKey.startsWith("co.measured.calibrate")) continue;
         filtered[extKey] = extValue;
       }
 

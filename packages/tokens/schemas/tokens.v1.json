@@ -55,7 +55,7 @@
         },
         "$extensions": {
           "type": "object",
-          "description": "Third-party DTCG extensions. Calibrate-internal `dev.msrd.calibrate.*` namespaces are stripped before emission."
+          "description": "Third-party DTCG extensions. Calibrate-internal `co.measured.calibrate.*` namespaces are stripped before emission."
         },
         "varyingModifiers": {
           "type": "array",

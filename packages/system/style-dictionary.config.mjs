@@ -28,8 +28,8 @@ if (!fs.existsSync(manifestFile)) {
 
 const getBridgeMeta = (token) => {
   const meta =
-    token?.original?.$extensions?.["dev.msrd.calibrate.bridge"] ??
-    token?.$extensions?.["dev.msrd.calibrate.bridge"] ??
+    token?.original?.$extensions?.["co.measured.calibrate.bridge"] ??
+    token?.$extensions?.["co.measured.calibrate.bridge"] ??
     null;
 
   if (
@@ -132,7 +132,7 @@ const formatTokenValueForCss = (token) => {
   if (value === undefined || value === null) return value;
 
   const forcedUnit =
-    token.original?.$extensions?.["dev.msrd.calibrate.css"]?.unit;
+    token.original?.$extensions?.["co.measured.calibrate.css"]?.unit;
 
   if (
     typeof value === "number" &&
