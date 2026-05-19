@@ -1,5 +1,11 @@
 # @measured/calibrate-core
 
+## 0.4.1
+
+### Patch Changes
+
+- e768a12: Exclude `img` from the Root reset's descendant `revert`, so images keep the system's base styling instead of falling back to browser defaults (alongside the existing `svg` exclusion).
+
 ## 0.4.0
 
 ### Minor Changes

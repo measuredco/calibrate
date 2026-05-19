@@ -1,5 +1,16 @@
 # @measured/calibrate-documentation
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies [e768a12]
+  - @measured/calibrate-core@0.4.1
+  - @measured/calibrate-assets@0.4.1
+  - @measured/calibrate-markdown@0.4.1
+  - @measured/calibrate-skills@0.4.1
+  - @measured/calibrate-tokens@0.4.1
+
 ## 0.4.0
 
 ### Patch Changes
