@@ -1,5 +1,11 @@
 # @measured/calibrate-system
 
+## 0.4.2
+
+### Patch Changes
+
+- 05d4806: Rename the internal DTCG vendor `$extensions` namespace from `dev.msrd.calibrate.*` to `co.measured.calibrate.*` (reverse-DNS of the new canonical domain `calibrate.measured.co`). These extensions are stripped before emission, so emitted tokens, CSS, and the catalog are byte-identical — no consumer-facing change.
+
 ## 0.4.1
 
 ## 0.4.0
