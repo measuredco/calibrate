@@ -63,7 +63,7 @@
     }
 
     /* Revert descendants and pseudo-elements to browser defaults. */
-    :where(:not(svg, svg *)) {
+    :where(:not(img, svg, svg *)) {
       all: revert;
     }
 
