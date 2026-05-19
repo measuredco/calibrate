@@ -1,5 +1,12 @@
 # @measured/calibrate-adapter
 
+## 0.4.3
+
+### Patch Changes
+
+- Updated dependencies [101a8a1]
+  - @measured/calibrate-core@0.4.3
+
 ## 0.4.2
 
 ### Patch Changes
