@@ -184,7 +184,7 @@ function annotateTokensWithBridgeMeta(node, meta) {
 
   const shouldExposeLeaf = (tokenNode, role) => {
     const publish =
-      tokenNode?.$extensions?.["dev.msrd.calibrate"]?.css?.publish;
+      tokenNode?.$extensions?.["co.measured.calibrate"]?.css?.publish;
 
     if (role === "public" && publish === false) {
       return false;
@@ -205,7 +205,7 @@ function annotateTokensWithBridgeMeta(node, meta) {
       ...node,
       $extensions: {
         ...existingExtensions,
-        "dev.msrd.calibrate.bridge": {
+        "co.measured.calibrate.bridge": {
           contextId: meta.contextId,
           role: meta.role,
           path: meta.path,

@@ -7,7 +7,7 @@ export default {
   description:
     "Calibrate is Measured’s brand design system for digital experiences, a reference implementation for our design systems practice, and a testbed for new approaches.",
   organization: "Measured",
-  url: "https://calibrate.msrd.dev",
+  url: "https://calibrate.measured.co",
 } as const;
 
 export type SiteData = typeof import("./site").default;
