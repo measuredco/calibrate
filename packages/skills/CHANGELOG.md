@@ -1,5 +1,11 @@
 # @measured/calibrate-skills
 
+## 0.4.2
+
+### Patch Changes
+
+- 05d4806: Update the Storybook component-catalog link to the new canonical domain `calibrate.measured.co` (was `calibrate.msrd.dev`).
+
 ## 0.4.1
 
 ## 0.4.0
