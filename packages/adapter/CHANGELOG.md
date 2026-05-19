@@ -1,5 +1,12 @@
 # @measured/calibrate-adapter
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies [e768a12]
+  - @measured/calibrate-core@0.4.1
+
 ## 0.4.0
 
 ### Patch Changes
