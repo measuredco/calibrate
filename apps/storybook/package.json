@@ -21,7 +21,7 @@
     "@storybook/web-components": "10.4.0",
     "@storybook/web-components-vite": "10.4.0",
     "@types/react": "catalog:",
-    "@vitest/browser": "^4.1.6",
+    "@vitest/browser": "^4.1.10",
     "@vitest/browser-playwright": "^4.1.6",
     "playwright": "^1.60.0",
     "prettier": "catalog:",
